@@ -518,4 +518,4 @@ MIT
 
 ## 📧 Support
 
-For support, email support@example.com or open an issue in the repository.
+For support open an issue in the repository.
