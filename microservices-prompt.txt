@@ -1,0 +1,81 @@
+claude "Crea una arquitectura de microservicios completa con Node.js usando las siguientes especificaciones:
+
+ARQUITECTURA GENERAL:
+- Framework: NestJS para todos los microservicios
+- Base de datos: PostgreSQL con Prisma ORM
+- Comunicación entre servicios: RabbitMQ
+- API Gateway con autenticación JWT
+- Docker y Docker Compose para orquestación
+
+MICROSERVICIOS A CREAR:
+
+1. API Gateway (Puerto 3000)
+   - Enrutamiento a todos los servicios
+   - Autenticación y autorización JWT
+   - Rate limiting
+
+2. Auth Service (Puerto 3001)
+   - Registro y login de usuarios
+   - Generación y validación de JWT
+   - Refresh tokens
+   - Prisma con modelo User (id, email, password, role, createdAt)
+
+3. Users Service (Puerto 3002)
+   - CRUD de usuarios
+   - Perfiles de usuario
+   - Prisma con modelo UserProfile (id, userId, firstName, lastName, avatar, bio)
+
+4. Products Service (Puerto 3003)
+   - CRUD de productos
+   - Categorías y búsqueda
+   - Prisma con modelos Product y Category
+   - Relación many-to-many entre productos y categorías
+
+5. Orders Service (Puerto 3004)
+   - Creación y gestión de órdenes
+   - Estados de orden (pending, processing, completed, cancelled)
+   - Prisma con modelos Order y OrderItem
+   - Comunicación con Products Service para validar stock
+
+6. Notifications Service (Puerto 3005)
+   - Envío de notificaciones por email
+   - Sistema de colas con Bull/RabbitMQ
+   - Templates de emails
+
+TESTING:
+- Jest configurado en cada microservicio
+- Tests unitarios para servicios y controladores
+- Tests e2e para endpoints principales
+- Tests de integración entre servicios
+- Mocks de Prisma para testing
+- Cobertura mínima del 70%
+
+CONFIGURACIÓN:
+- Variables de entorno con .env para cada servicio
+- Docker Compose con todos los servicios + PostgreSQL + Redis + RabbitMQ
+- Scripts de migración de Prisma
+- Seed data para desarrollo
+- Logger centralizado Pino
+- Manejo global de errores y excepciones
+
+ESTRUCTURA DE CARPETAS:
+/microservices-backend
+  /api-gateway
+  /auth-service
+  /users-service
+  /products-service
+  /orders-service
+  /notifications-service
+  /shared (DTOs, interfaces, utilities compartidas)
+  docker-compose.yml
+  README.md
+
+REQUISITOS ADICIONALES:
+- Validación de datos con class-validator
+- Transformación de datos con class-transformer
+- Healthcheck endpoints en cada servicio
+- Prisma migrations configuradas
+- Scripts npm para desarrollo, build y test
+- README con instrucciones de setup y ejecución
+
+Crea toda la estructura de carpetas, archivos de configuración, código de los microservicios, Dockerfiles, docker-compose, schemas de Prisma, tests básicos y documentación."
